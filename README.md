@@ -58,7 +58,7 @@ npm install git+https://github.com/jefferyf66/kuiper-ui.git#v0.0.2
 
 把 `theme.css` 和 `components.css` 下载到项目里，按顺序引入。
 
-### 实测记录（2026-12-02）
+### 实测记录
 
 | 场景 | 结果 |
 |---|---|
@@ -66,6 +66,8 @@ npm install git+https://github.com/jefferyf66/kuiper-ui.git#v0.0.2
 | `npm install git+https://...#v0.0.2`（本机无 SSH key） | ❌ npm 转成 ssh 协议，`Permission denied (publickey)` |
 | `npm install github:...#v0.0.2` | ❌ 同上 |
 | 用装出来的包渲染真实页面 | ✅ 按钮 / 统计卡 / 卡片 / 提示条 / 进度条样式均正确生效 |
+
+**2026-12-03 · `v0.0.2` 复测**：`npm install https://.../v0.0.2.tar.gz` → 6 个文件齐全，`manifest.json` 报 `version 3.3.0 / 25 族 / 150 类名`，`theme.css`（2,126 B）与 `components.css`（17,518 B）的 sha256 与 manifest 逐项一致。
 
 ---
 
