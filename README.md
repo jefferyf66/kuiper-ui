@@ -1,0 +1,140 @@
+# kuiper-ui
+
+柯伊伯网络 **UI 视觉规范**的可执行部分：设计 Token + 组件样式。
+
+纯 CSS，**无构建、无依赖、无框架绑定**。React / Vue / 原生 HTML 都能直接用。
+
+对应规范：**《柯伊伯 UI 视觉规范》v3.2.2**（29 章 / 77 条验收）。
+
+规范正文：https://xguapc2zrc.feishu.cn/page/IYJ5muCngdnhnNaEuykcLPmMntf
+
+---
+
+## 包含什么
+
+| 文件 | 内容 | 大小 |
+|---|---|---|
+| `theme.css` | 设计 Token（颜色 / 字体 / 圆角 / 阴影），全部以 CSS 变量定义在 `:root` | 1,137 B |
+| `components.css` | 组件样式，19 族 / 128 个类名 | 15,161 B |
+| `manifest.json` | 版本与逐文件 sha256，用于校验本地副本未被改动 | 425 B |
+
+**不包含**：任何 JS、任何构建配置、任何字体文件（字体走系统字体栈）。
+
+---
+
+## 怎么装
+
+### 方式一：作为 git 依赖（推荐，妙搭 / 各业务系统）
+
+```bash
+npm install github:jefferyf66/kuiper-ui#v0.0.1
+```
+
+或在 `package.json` 里写死版本，保证可复现：
+
+```json
+{
+  "dependencies": {
+    "kuiper-ui": "github:jefferyf66/kuiper-ui#v0.0.1"
+  }
+}
+```
+
+> 已实测：妙搭云端构建机可以安装公开 GitHub 仓库的 git 依赖。
+> **必须带 `#v0.0.1` 这样的 tag**，不要用 `#main`——否则每次构建拿到的样式可能不一样，出问题没法溯源。
+
+### 方式二：直接引用文件（不走 npm）
+
+把 `theme.css` 和 `components.css` 下载到项目里，按顺序引入。
+
+---
+
+## 怎么用
+
+**引用顺序不能颠倒**——`theme.css` 提供变量，`components.css` 消费这些变量。
+
+```html
+<link rel="stylesheet" href="/kuiper-ui/theme.css">
+<link rel="stylesheet" href="/kuiper-ui/components.css">
+```
+
+或走 npm 时：
+
+```js
+import 'kuiper-ui/theme.css';
+import 'kuiper-ui/components.css';
+```
+
+### 示例
+
+```html
+<!-- 按钮 -->
+<button class="kuiper-btn kuiper-btn--primary">保存</button>
+<button class="kuiper-btn kuiper-btn--ghost">取消</button>
+<button class="kuiper-btn kuiper-btn--primary kuiper-btn--sm">新建</button>
+
+<!-- 统计卡 -->
+<div class="kuiper-metric">
+  <div class="kuiper-metric__label">本月销售额</div>
+  <div class="kuiper-metric__value">1,234<em>万</em></div>
+  <div class="kuiper-metric__foot up">+12.3%</div>
+</div>
+
+<!-- 卡片 -->
+<div class="kuiper-card">
+  <div class="kuiper-card__body">
+    <div class="kuiper-card__title">商机名称</div>
+    <div class="kuiper-card__desc">辅助说明文字</div>
+  </div>
+</div>
+```
+
+---
+
+## 类名体系
+
+命名规则：`kuiper-<族>__<部件>--<变体>`
+
+- `kuiper-btn--primary` = 按钮族的 primary 变体
+- `kuiper-card__title` = 卡片族的标题部件
+
+19 个组件族：
+
+`action-bar` · `alert` · `btn` · `card` · `config-card` · `delta` · `dialog` · `funnel` · `heatstrip` · `input` · `metric` · `mini-badge` · `progress` · `row` · `skeleton` · `stepper` · `switch` · `timeline` · 文字工具类（`t-*` / `ink-*` / `ta-*`）
+
+其中 12 族带 `__` 部件，需要按规范的 DOM 结构写，只贴类名不生效。**每个族的正确 DOM 结构以规范正文对应章节为准**，本仓不重复描述。
+
+---
+
+## 硬约束（来自规范，不是建议）
+
+1. **不要在业务代码里复制粘贴这套样式再改值。** 三个系统必须依赖同一个包（验收第 70 条）。要改值 → 改规范 → 发新版 → 升依赖。
+2. **页面只允许引用 `kuiper-` 开头的类名**（验收第 68 条），不要在页面里另写一套颜色/圆角/字号。
+3. **需要超出规范的样式，先走豁免**，不要私自加到本地。
+4. 本仓的 CSS 文件本体必须保持 **0 违规**（验收第 69 条）——所以不接受在包里夹带业务特例。
+
+---
+
+## 版本节奏
+
+- 每次规范改版 → 本仓同步发一个新 tag（`v0.0.1` → `v0.0.2` → …）
+- tag 名与规范版本号不要求一致，但 `manifest.json` 里的 `version` 必须是规范版本
+- 升级依赖前先看 `manifest.json` 的 sha256，确认拿到的是预期的文件
+
+### 校验本地副本
+
+```bash
+node -e "
+const m=require('./node_modules/kuiper-ui/manifest.json');
+const c=require('crypto'),f=require('fs');
+for(const [n,i] of Object.entries(m.files)){
+  const h=c.createHash('sha256').update(f.readFileSync('./node_modules/kuiper-ui/'+n)).digest('hex');
+  console.log(n, h===i.sha256?'OK':'被改动过');
+}"
+```
+
+---
+
+## 许可
+
+内部使用（UNLICENSED）。仓库公开仅为便于各系统安装依赖，不代表可对外分发。

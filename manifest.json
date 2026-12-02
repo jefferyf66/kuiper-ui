@@ -1,0 +1,15 @@
+{
+  "version": "3.2.2",
+  "spec": "柯伊伯 UI 视觉规范",
+  "files": {
+    "theme.css": {
+      "bytes": 1137,
+      "sha256": "7997146a4b82c30e88f17feda8b7739d3fbbced37010f43166d16b076cb4053b"
+    },
+    "components.css": {
+      "bytes": 15161,
+      "sha256": "4318485f2fad038d49ff6ab0dcda5658604f6f7619a7b79e8a6ba03123dc5859"
+    }
+  },
+  "spec_url": "https://xguapc2zrc.feishu.cn/page/IYJ5muCngdnhnNaEuykcLPmMntf"
+}

@@ -1,0 +1,36 @@
+{
+  "name": "kuiper-ui",
+  "version": "0.0.1",
+  "description": "柯伊伯网络 UI 视觉规范类库：设计 Token 与组件样式（纯 CSS，无构建、无依赖）",
+  "keywords": [
+    "kuiper",
+    "design-system",
+    "css",
+    "design-tokens"
+  ],
+  "license": "UNLICENSED",
+  "private": false,
+  "files": [
+    "theme.css",
+    "components.css",
+    "manifest.json",
+    "README.md",
+    "CHANGELOG.md"
+  ],
+  "style": "components.css",
+  "main": "components.css",
+  "exports": {
+    ".": "./components.css",
+    "./theme.css": "./theme.css",
+    "./components.css": "./components.css",
+    "./manifest.json": "./manifest.json"
+  },
+  "sideEffects": [
+    "*.css"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jefferyf66/kuiper-ui.git"
+  },
+  "specVersion": "3.2.2"
+}

@@ -1,0 +1,25 @@
+/* 柯伊伯 UI 视觉规范 · Token 真源 */
+:root{
+  /* ── 基础 ── */
+  --bg:#ffffff; --card:#ffffff;
+  --bg2:#f6f7fb; --card2:#f6f7fb;
+  --bg2-hover:#eceef5;
+  --ink:#323338; --ink2:#676879; --ink3:rgba(103,104,121,.7);
+  --line:#c3c6d4; --line2:#8690ad;
+  /* ── 主色与交互 ── */
+  --primary:#0073ea; --primary-hover:#0060b9; --primary-soft:#e8f1ff;
+  /* ── 功能色 ── */
+  --green:#00c875; --red:#c9354b; --red-hover:#b32338; --red-soft:#fdeef0; --amber:#fdab3d;
+  /* ── 扩展色 ── */
+  --bright-blue:#579bfc; --purple:#7e3fb3; --purple-hover:#6b3399; --egg-yolk:#ffcb00; --dark-red:#BB3354;
+  /* ── 语义色 ── */
+  --tp-customer:#8A6A00; --tp-cost:#2B6FD6; --tp-pickup:#7E3FB3;
+  /* ── 字体 ── */
+  --sans:'Figtree','Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif;
+  --mono:'SF Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  /* ── 圆角 / 阴影 ── */
+  --r-ctl:4px; --r-card:8px; --r-pill:999px;
+  --sh-card:0 1px 3px rgba(50,51,56,.06);
+  --sh-card-hover:0 4px 12px rgba(50,51,56,.12);
+  --sh-dialog:0 16px 48px rgba(0,0,0,.15);
+}

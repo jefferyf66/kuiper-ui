@@ -1,0 +1,167 @@
+
+/* ═══════════════════════════════════════════════════════════════════
+   shared/components.css —— 柯伊伯内部应用 · 组件类库（真源）
+   依赖：shared/theme.css（Token 变量）
+   命名：kuiper-<族>__<部件>--<变体>
+   例外：排版原子层为扁平写法 kuiper-<前缀>-<样式>（不拆部件）
+   取值：色值 / 间距 / 圆角 / 字号 全部落在规范白名单内，可直接过 visual-lint
+   ═══════════════════════════════════════════════════════════════════ */
+
+/* ── 0. 排版原子层 ───────────────────────────────────────── */
+.kuiper-t-label{font-size:12px;color:var(--ink2)}
+.kuiper-t-label-sm{font-size:11px;color:var(--ink2)}
+.kuiper-t-hint{font-size:12px;color:var(--ink3)}
+.kuiper-t-muted{font-size:11px;color:var(--ink3)}
+.kuiper-t-micro{font-size:10px;color:var(--ink3)}
+.kuiper-t-body{font-size:13px;color:var(--ink)}
+.kuiper-t-body-2{font-size:13px;color:var(--ink2)}
+.kuiper-t-13{font-size:13px}
+.kuiper-t-12{font-size:12px}
+.kuiper-t-title{font-size:14px;font-weight:600}
+.kuiper-t-title-2{font-size:13px;font-weight:600}
+.kuiper-t-sub{font-size:14px;font-weight:500}
+.kuiper-t-sub-2{font-size:13px;font-weight:500}
+.kuiper-t-sub-sm{font-size:11px;font-weight:500}
+.kuiper-t-strong{color:var(--ink);font-weight:500}
+.kuiper-t-strong-sm{font-size:11px;font-weight:500;color:var(--ink)}
+.kuiper-ink{color:var(--ink)}
+.kuiper-ink-2{color:var(--ink2)}
+.kuiper-ink-3{color:var(--ink3)}
+.kuiper-ink-primary{color:var(--primary)}
+.kuiper-ink-red{color:var(--red)}
+.kuiper-t-red{font-size:13px;color:var(--red)}
+.kuiper-t-primary{font-size:13px;color:var(--primary);cursor:pointer}
+.kuiper-t-red-link{font-size:13px;color:var(--red);cursor:pointer}
+.kuiper-t-disabled{font-size:13px;color:var(--ink3);cursor:not-allowed}
+.kuiper-ta-right{text-align:right}
+.kuiper-ta-center{text-align:center}
+.kuiper-t-ellipsis{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kuiper-t-num{font-family:var(--mono);font-size:13px;font-weight:500;color:var(--ink)}
+.kuiper-t-num-2{font-family:var(--mono);font-size:13px;font-weight:500}
+.kuiper-t-num-strong{font-family:var(--mono);font-size:14px;font-weight:600}
+.kuiper-t-num-cell{font-family:var(--mono);font-size:12px;font-weight:600;width:30px;text-align:right}
+.kuiper-t-num-cell--good{font-family:var(--mono);font-size:12px;font-weight:600;width:30px;text-align:right;color:var(--green)}
+.kuiper-t-num-cell--primary{font-family:var(--mono);font-size:12px;font-weight:600;width:30px;text-align:right;color:var(--primary)}
+.kuiper-t-num-lg{font-family:var(--mono);font-size:18px;font-weight:700;line-height:1.2}
+.kuiper-t-num-pill{font-size:13px;font-family:var(--mono);padding:4px 8px;color:var(--ink2)}
+.kuiper-t-label-sans{font-family:var(--sans);font-size:11px;font-weight:400;color:var(--ink2)}
+
+/* ── 进度条 / 热力条（第 18 章） ──────────────────────────── */
+.kuiper-progress{flex:1;height:6px;background:var(--bg2);border-radius:4px;overflow:hidden}
+.kuiper-progress--slim{height:4px;background:var(--bg2);border-radius:4px;overflow:hidden}
+.kuiper-progress__bar{height:100%;background:var(--primary);border-radius:4px}
+.kuiper-progress__bar--good{height:100%;background:var(--green);border-radius:4px}
+.kuiper-heatstrip__cell{flex:1;height:12px;background:var(--bg2);border-radius:4px}
+.kuiper-heatstrip__cell--c1{flex:1;height:12px;background:rgba(0,115,234,.25);border-radius:4px}
+.kuiper-heatstrip__cell--c2{flex:1;height:12px;background:rgba(0,115,234,.5);border-radius:4px}
+.kuiper-heatstrip__cell--c3{flex:1;height:12px;background:var(--primary);border-radius:4px}
+
+/* ── 组件族（仅下列已实现的族；其余章节见第 08 章「尚未纳入类库的章节」） ───────────────── */
+.kuiper-btn{height:34px;padding:0 16px;border:0;border-radius:4px;font-family:inherit; font-size:13px;font-weight:500;cursor:pointer;display:inline-flex;align-items:center; gap:6px;transition:.12s ease;background:#f6f7fb;color:var(--ink)}
+.kuiper-btn.kuiper-btn--primary{background:var(--primary);color:#fff}
+.kuiper-btn.kuiper-btn--primary:hover{background:var(--primary-hover)}
+.kuiper-btn.kuiper-btn--ghost{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+.kuiper-btn.kuiper-btn--ghost:hover{color:var(--primary);box-shadow:inset 0 0 0 1px var(--primary)}
+.kuiper-btn.kuiper-btn--danger{background:var(--red);color:#fff}
+.kuiper-btn.kuiper-btn--danger:hover{background:var(--red-hover)}
+.kuiper-btn.kuiper-btn--sm{height:28px;padding:0 10px;font-size:12px}
+.kuiper-btn.kuiper-btn--icon{width:28px;height:28px;padding:0;background:transparent;color:var(--ink2)}
+.kuiper-input{height:34px;padding:0 12px;border:0;border-radius:4px;background:var(--bg2); font-family:inherit;font-size:13px;color:var(--ink);width:100%;transition:.12s ease}
+.kuiper-input::placeholder{color:var(--ink3)}
+.kuiper-input.kuiper-input--err{box-shadow:0 0 0 1px var(--red)}
+.kuiper-card{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line); border-radius:8px;background:#fff;padding:14px 16px}
+.kuiper-card .kuiper-card__body{flex:1;min-width:0}
+.kuiper-card .kuiper-card__title{font-size:14px;font-weight:500;margin-bottom:4px}
+.kuiper-card .kuiper-card__desc{font-size:12px;color:var(--ink2)}
+.kuiper-metric--selectable{position:relative;border:1px solid var(--line);border-radius:8px;background:#fff; padding:12px 14px 12px 16px;text-align:left;display:flex;flex-direction:column; gap:4px;cursor:pointer;min-width:150px;flex:1;transition:.12s ease}
+.kuiper-metric--selectable:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px; border-radius:8px 0 0 8px;background:var(--c,var(--primary))}
+.kuiper-metric--selectable .kuiper-metric__label{font-size:12px;color:var(--ink2)}
+.kuiper-metric--selectable .kuiper-metric__value{font-family:var(--mono);font-size:24px;font-weight:700;line-height:1.2}
+.kuiper-metric--selectable .kuiper-metric__foot{font-size:11px;color:var(--ink3)}
+.kuiper-metric--selectable.kuiper-metric--selected{border-color:var(--primary);background:#e8f1ff; box-shadow:0 0 0 2px var(--primary),0 4px 12px rgba(0,115,234,.18)}
+.kuiper-dialog{width:392px;background:#fff;border-radius:8px;padding:24px; box-shadow:0 16px 48px rgba(0,0,0,.15)}
+.kuiper-dialog__title{font-size:19px;font-weight:600;margin-bottom:6px}
+.kuiper-dialog__desc{font-size:12px;color:var(--ink2);line-height:1.6;margin-bottom:16px}
+.kuiper-dialog__body{display:flex;flex-direction:column;gap:14px}
+.kuiper-row{display:flex;justify-content:space-between;font-size:13px;color:var(--ink2)}
+.kuiper-row b{font-weight:500;color:var(--ink)}
+.kuiper-dialog__foot{display:flex;justify-content:flex-end;gap:10px;margin-top:18px}
+.kuiper-skeleton{height:54px;border-radius:8px;margin-bottom:8px; background:linear-gradient(90deg,rgba(103,104,121,.12) 25%,#f6f7fb 37%,rgba(103,104,121,.12) 63%); background-size:400% 100%}
+.kuiper-skeleton-page{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.kuiper-switch{display:inline-flex;align-items:center;gap:8px;cursor:pointer}
+.kuiper-switch .kuiper-switch__track{position:relative;width:40px;height:22px;border-radius:999px; background:var(--line2);transition:.12s ease;flex:0 0 40px}
+.kuiper-switch .kuiper-switch__knob{position:absolute;top:2px;left:2px;width:18px;height:18px;border-radius:50%; background:#fff;box-shadow:0 1px 3px rgba(50,51,56,.06);transition:.12s ease}
+.kuiper-switch[aria-checked="true"] .kuiper-switch__track{background:var(--primary)}
+.kuiper-switch[aria-checked="true"] .kuiper-switch__knob{left:20px}
+.kuiper-switch .kuiper-switch__label{font-size:13px;color:var(--ink)}
+.kuiper-switch.kuiper-switch--off{opacity:.5;cursor:not-allowed}
+.kuiper-timeline{display:flex;flex-direction:column;gap:12px;width:100%}
+.kuiper-timeline .kuiper-timeline__item{display:flex;gap:12px;align-items:flex-start}
+.kuiper-timeline .kuiper-timeline__axis{position:relative;flex:0 0 8px;width:8px;height:100%}
+.kuiper-timeline .kuiper-timeline__axis:before{content:"";position:absolute;top:0;bottom:-12px;left:3px;width:2px;background:var(--line)}
+.kuiper-timeline .kuiper-timeline__item:last-child .kuiper-timeline__axis:before{display:none}
+.kuiper-timeline .kuiper-timeline__dot{position:relative;display:block;width:8px;height:8px;margin-top:4px; border-radius:50%;background:var(--line2)}
+.kuiper-timeline .kuiper-timeline__item.kuiper-timeline__item--done .kuiper-timeline__dot{background:var(--primary)}
+.kuiper-timeline .kuiper-timeline__item.kuiper-timeline__item--current .kuiper-timeline__dot{background:var(--primary);box-shadow:0 0 0 8px var(--primary-soft)}
+.kuiper-timeline .kuiper-timeline__item.kuiper-timeline__item--fail .kuiper-timeline__dot{background:var(--red)}
+.kuiper-timeline .kuiper-timeline__body{flex:1;min-width:0}
+.kuiper-timeline .kuiper-timeline__title{font-size:13px;font-weight:500;color:var(--ink);margin-bottom:4px}
+.kuiper-timeline .kuiper-timeline__time{font-size:11px;font-weight:500;color:var(--ink2);margin-bottom:4px}
+.kuiper-timeline .kuiper-timeline__desc{font-size:12px;color:var(--ink2);line-height:1.5}
+.kuiper-config-card{border:1px solid var(--line);border-radius:8px;background:#fff;padding:16px}
+.kuiper-config-card .kuiper-config-card__head{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.kuiper-config-card .kuiper-config-card__head .kuiper-config-card__icon{width:16px;height:16px;flex:0 0 16px;color:var(--primary)}
+.kuiper-config-card .kuiper-config-card__head .kuiper-config-card__title{font-size:14px;font-weight:600;color:var(--ink)}
+.kuiper-config-card .kuiper-config-card__desc{font-size:12px;color:var(--ink2);margin-bottom:12px}
+.kuiper-config-card .row{display:flex;align-items:center;justify-content:space-between;gap:12px; padding:12px 0;border-top:1px solid var(--line)}
+.kuiper-config-card .row .rl{font-size:13px;color:var(--ink)}
+.kuiper-config-card .row .rv{font-size:13px;color:var(--ink2)}
+.kuiper-config-card .kuiper-config-card__more{margin-top:12px;text-align:right;font-size:13px;color:var(--primary)}
+.kuiper-alert{display:flex;align-items:center;gap:8px;min-height:40px;padding:10px 12px; border:1px solid var(--line);border-left:4px solid var(--line2);border-radius:4px;background:#fff}
+.kuiper-alert.kuiper-alert--info{border-left-color:var(--primary)}
+.kuiper-alert.kuiper-alert--warn{border-left-color:var(--amber)}
+.kuiper-alert.kuiper-alert--danger{border-left-color:var(--red)}
+.kuiper-alert.kuiper-alert--ok{border-left-color:var(--green)}
+.kuiper-alert .kuiper-alert__icon{width:16px;height:16px;flex:0 0 16px}
+.kuiper-alert .kuiper-alert__text{flex:1;min-width:0;font-size:12px;color:var(--ink2);line-height:1.5}
+.kuiper-alert .kuiper-alert__text b{font-weight:600;color:var(--ink)}
+.kuiper-alert .kuiper-alert__act{flex:0 0 auto;font-size:13px;font-weight:500;color:var(--primary)}
+.kuiper-action-bar{height:64px;background:#fff;border-top:1px solid var(--line);padding:0 12px; display:flex;align-items:center;gap:10px}
+.kuiper-action-bar .kuiper-action-bar__spacer{flex:1}
+.kuiper-stepper{display:flex;align-items:flex-start;width:100%}
+.kuiper-stepper .kuiper-stepper__step{display:flex;flex-direction:column;align-items:center;gap:6px}
+.kuiper-stepper .kuiper-stepper__step .kuiper-stepper__dot{width:20px;height:20px;border-radius:50%;background:var(--bg2); color:var(--ink2);font-size:12px;display:flex;align-items:center;justify-content:center}
+.kuiper-stepper .kuiper-stepper__step.kuiper-stepper__step--current .kuiper-stepper__dot{background:var(--primary);color:#fff}
+.kuiper-stepper .kuiper-stepper__step.kuiper-stepper__step--done .kuiper-stepper__dot{background:var(--primary-soft);color:var(--ink)}
+.kuiper-stepper .kuiper-stepper__step .kuiper-stepper__label{font-size:12px;color:var(--ink2);text-align:center}
+.kuiper-stepper .kuiper-stepper__step.kuiper-stepper__step--current .kuiper-stepper__label{color:var(--ink);font-weight:600}
+.kuiper-stepper .kuiper-stepper__line{flex:1;height:2px;background:var(--line);margin:8px 8px 0}
+.kuiper-stepper .kuiper-stepper__line.kuiper-stepper__line--done{background:var(--primary)}
+.kuiper-funnel{display:flex;flex-direction:column;gap:4px;align-items:center}
+.kuiper-funnel .kuiper-funnel__stage{display:flex;flex-direction:column;align-items:center;justify-content:center; height:34px;border-radius:4px;color:#fff}
+.kuiper-funnel .kuiper-funnel__stage.kuiper-funnel__stage--f1{background:rgba(0,115,234,.4)}
+.kuiper-funnel .kuiper-funnel__stage.kuiper-funnel__stage--f2{background:rgba(0,115,234,.6)}
+.kuiper-funnel .kuiper-funnel__stage.kuiper-funnel__stage--f3{background:rgba(0,115,234,.8)}
+.kuiper-funnel .kuiper-funnel__stage.kuiper-funnel__stage--f4{background:rgba(0,115,234,.9)}
+.kuiper-funnel .kuiper-funnel__stage.kuiper-funnel__stage--f5{background:var(--primary)}
+.kuiper-funnel .kuiper-funnel__stage.kuiper-funnel__stage--f6{background:var(--primary-hover)}
+.kuiper-funnel .kuiper-funnel__stage b{font-size:11px;font-weight:600}
+.kuiper-funnel .kuiper-funnel__stage span{font-size:10px;opacity:.9}
+.kuiper-delta{display:inline-flex;align-items:baseline;gap:4px;font-size:12px;font-variant-numeric:tabular-nums}
+.kuiper-delta.kuiper-delta--up{color:var(--green)}
+.kuiper-delta.kuiper-delta--down{color:var(--red)}
+.kuiper-delta.kuiper-delta--flat{color:var(--ink2)}
+.kuiper-delta em{font-style:normal;color:var(--ink2);font-weight:400}
+.kuiper-mini-badge{display:inline-flex;align-items:center;height:20px;padding:0 6px;border-radius:4px;font-size:12px;font-weight:600;color:#fff}
+.kuiper-mini-badge.kuiper-mini-badge--won{background:var(--green)}
+.kuiper-mini-badge.kuiper-mini-badge--created{background:var(--bright-blue)}
+.kuiper-mini-badge.kuiper-mini-badge--stage{background:var(--purple)}
+.kuiper-metric{position:relative;border:1px solid var(--line);border-radius:8px;background:#fff; padding:12px 14px 12px 16px;display:flex;flex-direction:column;gap:4px; min-width:160px;flex:1}
+.kuiper-metric:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px; border-radius:8px 0 0 8px;background:var(--c,var(--primary))}
+.kuiper-metric .kuiper-metric__label{font-size:12px;color:var(--ink2)}
+.kuiper-metric .kuiper-metric__value{font-family:var(--mono);font-size:24px;font-weight:700;line-height:1.2}
+.kuiper-metric .kuiper-metric__value em{font-family:var(--sans);font-size:12px;font-weight:400; font-style:normal;color:var(--ink2)}
+.kuiper-metric .kuiper-metric__foot{font-size:11px;color:var(--ink3);font-variant-numeric:tabular-nums}
+.kuiper-metric .kuiper-metric__foot.up{color:var(--green)}
+.kuiper-metric .kuiper-metric__foot.down{color:var(--red)}
+.kuiper-metric .kuiper-metric__foot2{margin-top:8px;padding-top:8px;border-top:1px solid var(--line); font-size:11px;color:var(--ink2)}
