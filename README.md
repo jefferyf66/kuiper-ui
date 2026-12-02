@@ -24,28 +24,48 @@
 
 ## 怎么装
 
-### 方式一：作为 git 依赖（推荐，妙搭 / 各业务系统）
+> ⚠️ **不要用 `github:owner/repo` 这种简写**。实测发现 npm 在部分环境下会把它解析成 `ssh://git@github.com/...`，要求本机有 GitHub SSH 私钥——消费方一般没有，会直接装失败。用下面两种显式写法。
+
+### 方式一：tarball 地址（最稳，任何环境都能装）
+
+不经过 git，纯 HTTPS 下载，不需要任何凭据。
 
 ```bash
-npm install github:jefferyf66/kuiper-ui#v0.0.1
+npm install https://github.com/jefferyf66/kuiper-ui/archive/refs/tags/v0.0.1.tar.gz
 ```
 
-或在 `package.json` 里写死版本，保证可复现：
+或在 `package.json` 里写死：
 
 ```json
 {
   "dependencies": {
-    "kuiper-ui": "github:jefferyf66/kuiper-ui#v0.0.1"
+    "kuiper-ui": "https://github.com/jefferyf66/kuiper-ui/archive/refs/tags/v0.0.1.tar.gz"
   }
 }
 ```
 
-> 已实测：妙搭云端构建机可以安装公开 GitHub 仓库的 git 依赖。
-> **必须带 `#v0.0.1` 这样的 tag**，不要用 `#main`——否则每次构建拿到的样式可能不一样，出问题没法溯源。
+### 方式二：git 依赖（要求 git 能以 https 匿名访问 GitHub）
 
-### 方式二：直接引用文件（不走 npm）
+```bash
+npm install git+https://github.com/jefferyf66/kuiper-ui.git#v0.0.1
+```
+
+已实测：妙搭云端构建机可装通这类公开 GitHub 的 git 依赖。
+
+**必须带 `#v0.0.1` 这样的 tag**，不要用 `#main`——否则每次构建拿到的样式可能不一样，出问题没法溯源。
+
+### 方式三：直接引用文件（不装 npm）
 
 把 `theme.css` 和 `components.css` 下载到项目里，按顺序引入。
+
+### 实测记录（2026-12-02）
+
+| 场景 | 结果 |
+|---|---|
+| `npm install https://.../v0.0.1.tar.gz` | ✅ 装上，6 个文件齐全，sha256 与 manifest 一致 |
+| `npm install git+https://...#v0.0.1`（本机无 SSH key） | ❌ npm 转成 ssh 协议，`Permission denied (publickey)` |
+| `npm install github:...#v0.0.1` | ❌ 同上 |
+| 用装出来的包渲染真实页面 | ✅ 按钮 / 统计卡 / 卡片 / 提示条 / 进度条样式均正确生效 |
 
 ---
 
