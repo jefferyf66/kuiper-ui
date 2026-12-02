@@ -4,7 +4,7 @@
 
 纯 CSS，**无构建、无依赖、无框架绑定**。React / Vue / 原生 HTML 都能直接用。
 
-对应规范：**《柯伊伯 UI 视觉规范》v3.2.2**（29 章 / 77 条验收）。
+对应规范：**《柯伊伯 UI 视觉规范》v3.3.0**（29 章 / 77 条验收）。
 
 规范正文：https://xguapc2zrc.feishu.cn/page/IYJ5muCngdnhnNaEuykcLPmMntf
 
@@ -14,9 +14,9 @@
 
 | 文件 | 内容 | 大小 |
 |---|---|---|
-| `theme.css` | 设计 Token（颜色 / 字体 / 圆角 / 阴影），全部以 CSS 变量定义在 `:root` | 1,137 B |
-| `components.css` | 组件样式，19 族 / 128 个类名 | 15,161 B |
-| `manifest.json` | 版本与逐文件 sha256，用于校验本地副本未被改动 | 425 B |
+| `theme.css` | 设计 Token（颜色 / 字体与字号 / 间距 / 圆角 / 阴影 / 价格三档），全部以 CSS 变量定义在 `:root` | 2,126 B |
+| `components.css` | 组件样式，25 族 / 150 个类名 | 17,518 B |
+| `manifest.json` | 版本与逐文件 sha256，用于校验本地副本未被改动 | 514 B |
 
 **不包含**：任何 JS、任何构建配置、任何字体文件（字体走系统字体栈）。
 
@@ -31,7 +31,7 @@
 不经过 git，纯 HTTPS 下载，不需要任何凭据。
 
 ```bash
-npm install https://github.com/jefferyf66/kuiper-ui/archive/refs/tags/v0.0.1.tar.gz
+npm install https://github.com/jefferyf66/kuiper-ui/archive/refs/tags/v0.0.2.tar.gz
 ```
 
 或在 `package.json` 里写死：
@@ -39,7 +39,7 @@ npm install https://github.com/jefferyf66/kuiper-ui/archive/refs/tags/v0.0.1.tar
 ```json
 {
   "dependencies": {
-    "kuiper-ui": "https://github.com/jefferyf66/kuiper-ui/archive/refs/tags/v0.0.1.tar.gz"
+    "kuiper-ui": "https://github.com/jefferyf66/kuiper-ui/archive/refs/tags/v0.0.2.tar.gz"
   }
 }
 ```
@@ -47,12 +47,12 @@ npm install https://github.com/jefferyf66/kuiper-ui/archive/refs/tags/v0.0.1.tar
 ### 方式二：git 依赖（要求 git 能以 https 匿名访问 GitHub）
 
 ```bash
-npm install git+https://github.com/jefferyf66/kuiper-ui.git#v0.0.1
+npm install git+https://github.com/jefferyf66/kuiper-ui.git#v0.0.2
 ```
 
 已实测：妙搭云端构建机可装通这类公开 GitHub 的 git 依赖。
 
-**必须带 `#v0.0.1` 这样的 tag**，不要用 `#main`——否则每次构建拿到的样式可能不一样，出问题没法溯源。
+**必须带 `#v0.0.2` 这样的 tag**，不要用 `#main`——否则每次构建拿到的样式可能不一样，出问题没法溯源。
 
 ### 方式三：直接引用文件（不装 npm）
 
@@ -62,9 +62,9 @@ npm install git+https://github.com/jefferyf66/kuiper-ui.git#v0.0.1
 
 | 场景 | 结果 |
 |---|---|
-| `npm install https://.../v0.0.1.tar.gz` | ✅ 装上，6 个文件齐全，sha256 与 manifest 一致 |
-| `npm install git+https://...#v0.0.1`（本机无 SSH key） | ❌ npm 转成 ssh 协议，`Permission denied (publickey)` |
-| `npm install github:...#v0.0.1` | ❌ 同上 |
+| `npm install https://.../v0.0.2.tar.gz` | ✅ 装上，6 个文件齐全，sha256 与 manifest 一致 |
+| `npm install git+https://...#v0.0.2`（本机无 SSH key） | ❌ npm 转成 ssh 协议，`Permission denied (publickey)` |
+| `npm install github:...#v0.0.2` | ❌ 同上 |
 | 用装出来的包渲染真实页面 | ✅ 按钮 / 统计卡 / 卡片 / 提示条 / 进度条样式均正确生效 |
 
 ---
@@ -97,7 +97,7 @@ import 'kuiper-ui/components.css';
 <div class="kuiper-metric">
   <div class="kuiper-metric__label">本月销售额</div>
   <div class="kuiper-metric__value">1,234<em>万</em></div>
-  <div class="kuiper-metric__foot up">+12.3%</div>
+  <div class="kuiper-metric__foot kuiper-metric__foot--up">+12.3%</div>
 </div>
 
 <!-- 卡片 -->
@@ -118,11 +118,11 @@ import 'kuiper-ui/components.css';
 - `kuiper-btn--primary` = 按钮族的 primary 变体
 - `kuiper-card__title` = 卡片族的标题部件
 
-19 个组件族：
+25 个组件族：
 
-`action-bar` · `alert` · `btn` · `card` · `config-card` · `delta` · `dialog` · `funnel` · `heatstrip` · `input` · `metric` · `mini-badge` · `progress` · `row` · `skeleton` · `stepper` · `switch` · `timeline` · 文字工具类（`t-*` / `ink-*` / `ta-*`）
+`action-bar` · `alert` · `btn` · `card` · `config-card` · `delta` · `dialog` · `empty` · `error` · `error-summary` · `field` · `funnel` · `heatstrip` · `input` · `metric` · `mini-badge` · `progress` · `row` · `select` · `skeleton` · `stepper` · `switch` · `textarea` · `timeline` · 文字工具类（`t-*` / `ink-*` / `ta-*`）
 
-其中 12 族带 `__` 部件，需要按规范的 DOM 结构写，只贴类名不生效。**每个族的正确 DOM 结构以规范正文对应章节为准**，本仓不重复描述。
+其中 15 族带 `__` 部件，需要按规范的 DOM 结构写，只贴类名不生效。**每个族的正确 DOM 结构以规范正文对应章节为准**，本仓不重复描述。
 
 ---
 
@@ -137,7 +137,7 @@ import 'kuiper-ui/components.css';
 
 ## 版本节奏
 
-- 每次规范改版 → 本仓同步发一个新 tag（`v0.0.1` → `v0.0.2` → …）
+- 每次规范改版 → 本仓同步发一个新 tag（`v0.0.2` → `v0.0.2` → …）
 - tag 名与规范版本号不要求一致，但 `manifest.json` 里的 `version` 必须是规范版本
 - 升级依赖前先看 `manifest.json` 的 sha256，确认拿到的是预期的文件
 

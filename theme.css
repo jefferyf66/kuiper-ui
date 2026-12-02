@@ -1,25 +1,54 @@
-/* 柯伊伯 UI 视觉规范 · Token 真源 */
+/* packages/kuiper-theme/theme.css —— 柯伊伯全公司 token 真源 */
+/* 变更必须先改《视觉规范》，再改本文件。禁止页面自定义变量名。 */
 :root{
-  /* ── 基础 ── */
-  --bg:#ffffff; --card:#ffffff;
-  --bg2:#f6f7fb; --card2:#f6f7fb;
-  --bg2-hover:#eceef5;
+  /* ── 基础 7 ── */
+  --bg:#FFFFFF;  --card:#FFFFFF;
+  --bg2:#F6F7FB; --card2:#F6F7FB;
   --ink:#323338; --ink2:#676879; --ink3:rgba(103,104,121,.7);
-  --line:#c3c6d4; --line2:#8690ad;
-  /* ── 主色与交互 ── */
-  --primary:#0073ea; --primary-hover:#0060b9; --primary-soft:#e8f1ff;
-  /* ── 功能色 ── */
-  --green:#00c875; --red:#c9354b; --red-hover:#b32338; --red-soft:#fdeef0; --amber:#fdab3d;
-  /* ── 扩展色 ── */
-  --bright-blue:#579bfc; --purple:#7e3fb3; --purple-hover:#6b3399; --egg-yolk:#ffcb00; --dark-red:#BB3354;
-  /* ── 语义色 ── */
-  --tp-customer:#8A6A00; --tp-cost:#2B6FD6; --tp-pickup:#7E3FB3;
+  --line:#C3C6D4; --line2:#8690AD;
+
+  /* ── 主色与交互 3 ── */
+  --primary:#0073EA; --primary-hover:#0060B9; --primary-soft:#E8F1FF;
+
+  /* ── 功能色 4 ── */
+  --green:#00C875; --red:#C9354B; --amber:#FDAB3D;
+
+  /* ── 扩展色 4 ── */
+  --bright-blue:#579BFC; --purple:#7E3FB3; --egg-yolk:#FFCB00; --dark-red:#BB3354;
+
+  /* ── 派生 4 ── */
+  --red-hover:#B32338; --purple-hover:#6B3399; --bg2-hover:#ECEEF5;
+  --red-soft:#FDEEF0;
+
+  /* ── 价格三档（文字色已按 WCAG 换深档） ── */
+  --tp-cost:#2B6FD6; --tp-pickup:#7E3FB3; --tp-customer:#8A6A00;
+  --tp-fill-1:#579BFC; --tp-fill-3:#FFCB00;
+
+  /* ── 间距：刻度表 13 档，变量名按数值 ── */
+  --sp-4:4px;   --sp-6:6px;   --sp-8:8px;   --sp-10:10px;
+  --sp-12:12px; --sp-14:14px; --sp-16:16px; --sp-18:18px;
+  --sp-20:20px; --sp-24:24px; --sp-28:28px; --sp-32:32px; --sp-40:40px;
+
+  /* ── 圆角 3 ── */
+  --r-ctl:4px; --r-card:8px; --r-pill:999px;
+
+  /* ── 阴影 3 ── */
+  --sh-card:0 1px 3px rgba(50,51,56,.06);
+  --sh-card-hover:0 4px 12px rgba(50,51,56,.12);
+  --sh-dialog:0 16px 48px rgba(0,0,0,.15); --sh-panel:0 4px 8px rgba(0,0,0,.04);
+
+  /* ── 字号阶梯 ── */
+  --fs-10:10px; --fs-11:11px; --fs-12:12px; --fs-13:13px;
+  --fs-14:14px; --fs-16:16px; --fs-18:18px; --fs-19:19px; --fs-24:24px;
+
   /* ── 字体 ── */
   --sans:'Figtree','Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif;
   --mono:'SF Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-  /* ── 圆角 / 阴影 ── */
-  --r-ctl:4px; --r-card:8px; --r-pill:999px;
-  --sh-card:0 1px 3px rgba(50,51,56,.06);
-  --sh-card-hover:0 4px 12px rgba(50,51,56,.12);
-  --sh-dialog:0 16px 48px rgba(0,0,0,.15);
+}
+
+/* Portal 到 body 后拿不到 token：作用域类内重声明同一组值 */
+.kuiper-scope{
+  --ink:#323338; --ink2:#676879; --line:#C3C6D4; --bg2:#F6F7FB;
+  --primary:#0073EA; --red:#C9354B;
+  --primary-soft:#E8F1FF; --red-soft:#FDEEF0;
 }

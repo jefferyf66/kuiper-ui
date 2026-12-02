@@ -1,9 +1,8 @@
-
 /* ═══════════════════════════════════════════════════════════════════
    shared/components.css —— 柯伊伯内部应用 · 组件类库（真源）
    依赖：shared/theme.css（Token 变量）
-   命名：kuiper-<族>__<部件>--<变体>
-   例外：排版原子层为扁平写法 kuiper-<前缀>-<样式>（不拆部件）
+   命名：kuiper-__--
+   例外：排版原子层为扁平写法 kuiper--（不拆部件）
    取值：色值 / 间距 / 圆角 / 字号 全部落在规范白名单内，可直接过 visual-lint
    ═══════════════════════════════════════════════════════════════════ */
 
@@ -56,7 +55,7 @@
 .kuiper-heatstrip__cell--c2{flex:1;height:12px;background:rgba(0,115,234,.5);border-radius:4px}
 .kuiper-heatstrip__cell--c3{flex:1;height:12px;background:var(--primary);border-radius:4px}
 
-/* ── 组件族（仅下列已实现的族；其余章节见第 08 章「尚未纳入类库的章节」） ───────────────── */
+/* ── 组件族（覆盖范围以包内 manifest.json 为准） ───────────────── */
 .kuiper-btn{height:34px;padding:0 16px;border:0;border-radius:4px;font-family:inherit; font-size:13px;font-weight:500;cursor:pointer;display:inline-flex;align-items:center; gap:6px;transition:.12s ease;background:#f6f7fb;color:var(--ink)}
 .kuiper-btn.kuiper-btn--primary{background:var(--primary);color:#fff}
 .kuiper-btn.kuiper-btn--primary:hover{background:var(--primary-hover)}
@@ -113,9 +112,9 @@
 .kuiper-config-card .kuiper-config-card__head .kuiper-config-card__icon{width:16px;height:16px;flex:0 0 16px;color:var(--primary)}
 .kuiper-config-card .kuiper-config-card__head .kuiper-config-card__title{font-size:14px;font-weight:600;color:var(--ink)}
 .kuiper-config-card .kuiper-config-card__desc{font-size:12px;color:var(--ink2);margin-bottom:12px}
-.kuiper-config-card .row{display:flex;align-items:center;justify-content:space-between;gap:12px; padding:12px 0;border-top:1px solid var(--line)}
-.kuiper-config-card .row .rl{font-size:13px;color:var(--ink)}
-.kuiper-config-card .row .rv{font-size:13px;color:var(--ink2)}
+.kuiper-config-card .kuiper-config-card__row{display:flex;align-items:center;justify-content:space-between;gap:12px; padding:12px 0;border-top:1px solid var(--line)}
+.kuiper-config-card .kuiper-config-card__row .kuiper-config-card__row-label{font-size:13px;color:var(--ink)}
+.kuiper-config-card .kuiper-config-card__row .kuiper-config-card__row-value{font-size:13px;color:var(--ink2)}
 .kuiper-config-card .kuiper-config-card__more{margin-top:12px;text-align:right;font-size:13px;color:var(--primary)}
 .kuiper-alert{display:flex;align-items:center;gap:8px;min-height:40px;padding:10px 12px; border:1px solid var(--line);border-left:4px solid var(--line2);border-radius:4px;background:#fff}
 .kuiper-alert.kuiper-alert--info{border-left-color:var(--primary)}
@@ -162,6 +161,27 @@
 .kuiper-metric .kuiper-metric__value{font-family:var(--mono);font-size:24px;font-weight:700;line-height:1.2}
 .kuiper-metric .kuiper-metric__value em{font-family:var(--sans);font-size:12px;font-weight:400; font-style:normal;color:var(--ink2)}
 .kuiper-metric .kuiper-metric__foot{font-size:11px;color:var(--ink3);font-variant-numeric:tabular-nums}
-.kuiper-metric .kuiper-metric__foot.up{color:var(--green)}
-.kuiper-metric .kuiper-metric__foot.down{color:var(--red)}
+.kuiper-metric .kuiper-metric__foot--up{color:var(--green)}
+.kuiper-metric .kuiper-metric__foot--down{color:var(--red)}
 .kuiper-metric .kuiper-metric__foot2{margin-top:8px;padding-top:8px;border-top:1px solid var(--line); font-size:11px;color:var(--ink2)}
+
+/* ── 表单容器与扩展控件（第 13 章） ───────────────────────── */
+.kuiper-field { margin-bottom:16px }
+.kuiper-field .kuiper-field__label { display:block;font-size:12px;color:var(--ink2);margin-bottom:6px }
+.kuiper-field .kuiper-field__req { color:var(--red);margin-left:4px }
+.kuiper-field .kuiper-field__err { display:flex;gap:6px;align-items:flex-start;margin-top:6px;font-size:12px;line-height:1.4;color:var(--red) }
+.kuiper-textarea { min-height:64px;padding:8px 12px;border:0;border-radius:4px;background:var(--bg2);font-family:inherit;font-size:13px;color:var(--ink);resize:vertical;width:100% }
+.kuiper-select { height:34px;padding:0 12px;border:0;border-radius:4px;background:#fff;box-shadow:inset 0 0 0 1px var(--line);font-family:inherit;font-size:13px;color:var(--ink);display:inline-flex;align-items:center;justify-content:space-between;gap:6px }
+.kuiper-error-summary { border:1px solid var(--line);border-left:3px solid var(--red);border-radius:4px;padding:10px 12px;background:var(--red-soft);font-size:12px;color:var(--ink2) }
+.kuiper-switch .kuiper-switch__input { position:absolute;opacity:0;width:0;height:0 }
+
+/* ── 空态 / 错误态（第 21 章） ─────────────────────────────── */
+.kuiper-empty { display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:24px;border:1px dashed var(--line);border-radius:8px;background:#fff;text-align:center }
+.kuiper-empty .kuiper-empty__action { font-size:12px;font-weight:500;color:var(--primary);border:0;background:none;padding:0;font-family:inherit;cursor:pointer }
+.kuiper-empty .kuiper-empty__text { font-size:13px;color:var(--ink2) }
+.kuiper-empty--chart { min-height:200px }
+.kuiper-error { display:flex;align-items:flex-start;gap:8px;border:1px solid var(--red);border-radius:8px;padding:16px;background:var(--red-soft) }
+.kuiper-error .kuiper-error__icon { width:20px;height:20px;flex:0 0 20px;color:var(--red) }
+.kuiper-error .kuiper-error__body { flex:1;min-width:0 }
+.kuiper-error .kuiper-error__title { font-size:13px;font-weight:600;color:var(--ink);margin-bottom:4px }
+.kuiper-error .kuiper-error__msg { font-size:12px;color:var(--ink2);margin-bottom:10px;line-height:1.5 }
