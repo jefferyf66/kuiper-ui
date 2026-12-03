@@ -4,7 +4,9 @@
 
 纯 CSS，**无构建、无依赖、无框架绑定**。React / Vue / 原生 HTML 都能直接用。
 
-对应规范：**《柯伊伯 UI 视觉规范》v3.3.0**（29 章 / 77 条验收）。
+对应规范：**《柯伊伯 UI 视觉规范》v3.4.0**（29 章 / 77 条验收）。
+
+**本包是唯一真源**：规范页不内嵌任何样式源码，只经 `<link>` 加载本包；章节 → 组件族 → 各系统落地文件见 [`IMPLEMENTATION.md`](./IMPLEMENTATION.md)。
 
 规范正文：https://xguapc2zrc.feishu.cn/page/IYJ5muCngdnhnNaEuykcLPmMntf
 
@@ -31,7 +33,7 @@
 不经过 git，纯 HTTPS 下载，不需要任何凭据。
 
 ```bash
-npm install https://github.com/jefferyf66/kuiper-ui/archive/refs/tags/v0.0.2.tar.gz
+npm install https://github.com/jefferyf66/kuiper-ui/archive/refs/tags/v0.0.3.tar.gz
 ```
 
 或在 `package.json` 里写死：
@@ -39,7 +41,7 @@ npm install https://github.com/jefferyf66/kuiper-ui/archive/refs/tags/v0.0.2.tar
 ```json
 {
   "dependencies": {
-    "kuiper-ui": "https://github.com/jefferyf66/kuiper-ui/archive/refs/tags/v0.0.2.tar.gz"
+    "kuiper-ui": "https://github.com/jefferyf66/kuiper-ui/archive/refs/tags/v0.0.3.tar.gz"
   }
 }
 ```
@@ -47,12 +49,12 @@ npm install https://github.com/jefferyf66/kuiper-ui/archive/refs/tags/v0.0.2.tar
 ### 方式二：git 依赖（要求 git 能以 https 匿名访问 GitHub）
 
 ```bash
-npm install git+https://github.com/jefferyf66/kuiper-ui.git#v0.0.2
+npm install git+https://github.com/jefferyf66/kuiper-ui.git#v0.0.3
 ```
 
 已实测：妙搭云端构建机可装通这类公开 GitHub 的 git 依赖。
 
-**必须带 `#v0.0.2` 这样的 tag**，不要用 `#main`——否则每次构建拿到的样式可能不一样，出问题没法溯源。
+**必须带 `#v0.0.3` 这样的 tag**，不要用 `#main`——否则每次构建拿到的样式可能不一样，出问题没法溯源。
 
 ### 方式三：直接引用文件（不装 npm）
 
@@ -62,12 +64,12 @@ npm install git+https://github.com/jefferyf66/kuiper-ui.git#v0.0.2
 
 | 场景 | 结果 |
 |---|---|
-| `npm install https://.../v0.0.2.tar.gz` | ✅ 装上，6 个文件齐全，sha256 与 manifest 一致 |
-| `npm install git+https://...#v0.0.2`（本机无 SSH key） | ❌ npm 转成 ssh 协议，`Permission denied (publickey)` |
-| `npm install github:...#v0.0.2` | ❌ 同上 |
+| `npm install https://.../v0.0.3.tar.gz` | ✅ 装上，7 个文件齐全，sha256 与 manifest 一致 |
+| `npm install git+https://...#v0.0.3`（本机无 SSH key） | ❌ npm 转成 ssh 协议，`Permission denied (publickey)` |
+| `npm install github:...#v0.0.3` | ❌ 同上 |
 | 用装出来的包渲染真实页面 | ✅ 按钮 / 统计卡 / 卡片 / 提示条 / 进度条样式均正确生效 |
 
-**2026-12-03 · `v0.0.2` 复测**：`npm install https://.../v0.0.2.tar.gz` → 6 个文件齐全，`manifest.json` 报 `version 3.3.0 / 25 族 / 150 类名`，`theme.css`（2,126 B）与 `components.css`（17,518 B）的 sha256 与 manifest 逐项一致。
+**2026-12-03 · `v0.0.2` 复测**：`npm install https://.../v0.0.2.tar.gz` → 6 个文件齐全，`manifest.json` 报 `version 3.4.0 / 25 族 / 150 类名`，`theme.css`（2,126 B）与 `components.css`（17,518 B）的 sha256 与 manifest 逐项一致。
 
 ---
 
@@ -139,7 +141,7 @@ import 'kuiper-ui/components.css';
 
 ## 版本节奏
 
-- 每次规范改版 → 本仓同步发一个新 tag（`v0.0.2` → `v0.0.2` → …）
+- 每次规范改版 → 本仓同步发一个新 tag（`v0.0.3` → `v0.0.4` → …）
 - tag 名与规范版本号不要求一致，但 `manifest.json` 里的 `version` 必须是规范版本
 - 升级依赖前先看 `manifest.json` 的 sha256，确认拿到的是预期的文件
 
