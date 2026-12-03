@@ -16,6 +16,11 @@
   /* ── 扩展色 4 ── */
   --bright-blue:#579BFC; --purple:#7E3FB3; --egg-yolk:#FFCB00; --dark-red:#BB3354;
 
+  /* ── 扩展色深档 1 ──
+     依据 ch15 徽标文字色规则：--bright-blue #579BFC 白字 2.80 / 深字 4.50，
+     余量薄，正文文字一律改用深档 #2B6FD6（与 --tp-cost 同值、语义不同）。*/
+  --bright-blue-deep:#2B6FD6;
+
   /* ── 派生 4 ── */
   --red-hover:#B32338; --purple-hover:#6B3399; --bg2-hover:#ECEEF5;
   --red-soft:#FDEEF0;
