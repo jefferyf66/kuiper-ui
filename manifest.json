@@ -1,5 +1,5 @@
 {
-  "version": "3.4.0",
+  "version": "3.4.1",
   "spec": "柯伊伯 UI 视觉规范",
   "spec_chapters": 29,
   "spec_acceptance": 77,
@@ -7,8 +7,8 @@
   "class_names": 150,
   "files": {
     "theme.css": {
-      "bytes": 2388,
-      "sha256": "ef5850689e9263c7e29a6fc33520c27691af9c419fd077aa0a2890e3325a21b7"
+      "bytes": 2541,
+      "sha256": "e1fff90ba74717a1a75cf2e74e60fee2b7a7e020de6213f15d0db163f1d583a6"
     },
     "components.css": {
       "bytes": 17518,

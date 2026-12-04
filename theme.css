@@ -37,10 +37,14 @@
   /* ── 圆角 3 ── */
   --r-ctl:4px; --r-card:8px; --r-pill:999px;
 
-  /* ── 阴影 3 ── */
+  /* ── 阴影 4 ── */
   --sh-card:0 1px 3px rgba(50,51,56,.06);
   --sh-card-hover:0 4px 12px rgba(50,51,56,.12);
+  --sh-float:0 4px 12px rgba(50,51,56,.12);
   --sh-dialog:0 16px 48px rgba(0,0,0,.15); --sh-panel:0 4px 8px rgba(0,0,0,.04);
+
+  /* ── 遮罩 1（唯一值，弹窗 / 抽屉 / 底部面板） ── */
+  --mask:rgba(50,51,56,.42);
 
   /* ── 字号阶梯 ── */
   --fs-10:10px; --fs-11:11px; --fs-12:12px; --fs-13:13px;
