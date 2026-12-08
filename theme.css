@@ -56,6 +56,41 @@
   /* ── 遮罩 1（唯一值，弹窗 / 抽屉 / 底部面板） ── */
   --mask:rgba(50,51,56,.42);
 
+  /* ══ 尺寸族（第 08 章「族成员登记」，v0.0.11 一次补齐；数值只取自各章明文）══ */
+
+  /* 图标 2（第 06 章图标尺寸表：行内 16 / 区块标题与整块错误态 20；全端同值、不设放大档）
+     第 08 章「--ic-xs」为空置成员，只登记不设值，故此处不定义。*/
+  --ic-sm:16px; --ic-md:20px;
+
+  /* 控件高度 3（第 09 章布局尺寸表 + 第 12 章按钮三档：小号 28 / 默认 34 / 移动端 44）
+     第 08 章「--h-ctl-xs」为空置成员，只登记不设值，故此处不定义。*/
+  --h-ctl-sm:28px; --h-ctl-md:34px; --h-ctl-lg:44px;
+
+  /* 浮层宽度 5（弹窗三档查第 09 章布局尺寸表 384 / 512 / 672；抽屉双宽查第 20 章 320 / 480）
+     底部面板一律全宽、没有宽度档，第 08 章「--w-sheet」空置，故此处不定义。*/
+  --w-dialog-sm:384px; --w-dialog:512px; --w-dialog-wide:672px;
+  --w-drawer-sm:320px; --w-drawer-lg:480px;
+
+  /* 头像 2（第 13 章选项行 20px 圆 / 第 09 章布局尺寸表列表与详情页 36×36）*/
+  --av-sm:20px; --av-md:36px;
+
+  /* 徽标 3（第 15 章：高 20 / 横向内距 10 / 字号 11，桌面与移动端同值）*/
+  --badge-h:20px; --badge-px:10px; --badge-fs:11px;
+
+  /* ── 行高 4 / 字距 2（第 05 章；数值行按同字号 × 1.5 推导，不设 --lh-num）── */
+  --lh-body:1.5; --lh-title:1.3; --lh-desc:1.6; --lh-drawer:1.7;
+  --ls-label:.4px; --ls-title:0;
+
+  /* ── 边框宽 1（第 07 章：1px 细线，唯一一档）── */
+  --bw-hairline:1px;
+
+  /* ── 分类派生色 3（第 04 章「分类派生色」表 · 本表封闭）
+        配方只在此处出现一次；不新增 hex、不新增色名，页面不得自写 color-mix() 字面量。
+        变量实体名即 --vibe-*，主题层以「--color-vibe-* 指向 var(--vibe-*)」一行映射。── */
+  --vibe-teal:color-mix(in srgb, var(--primary) 25%, var(--ink) 75%);
+  --vibe-warning-text:color-mix(in srgb, var(--amber) 45%, var(--ink) 55%);
+  --vibe-egg-yolk-text:color-mix(in srgb, var(--egg-yolk) 40%, var(--ink) 60%);
+
   /* ── 字号阶梯 ── */
   --fs-10:10px; --fs-11:11px; --fs-12:12px; --fs-13:13px;
   --fs-14:14px; --fs-16:16px; --fs-18:18px; --fs-19:19px; --fs-24:24px;
@@ -71,4 +106,18 @@
   --primary:#0073EA; --red:#C9354B;
   --primary-soft:#E8F1FF; --red-soft:#FDEEF0;
   --dur-shimmer:1.4s;
+  /* 浮层内同样要用到尺寸族与分类派生色，一并重声明（值与 :root 完全一致）*/
+  --amber:#FDAB3D; --egg-yolk:#FFCB00;
+  --ic-sm:16px; --ic-md:20px;
+  --h-ctl-sm:28px; --h-ctl-md:34px; --h-ctl-lg:44px;
+  --w-dialog-sm:384px; --w-dialog:512px; --w-dialog-wide:672px;
+  --w-drawer-sm:320px; --w-drawer-lg:480px;
+  --av-sm:20px; --av-md:36px;
+  --badge-h:20px; --badge-px:10px; --badge-fs:11px;
+  --lh-body:1.5; --lh-title:1.3; --lh-desc:1.6; --lh-drawer:1.7;
+  --ls-label:.4px; --ls-title:0;
+  --bw-hairline:1px;
+  --vibe-teal:color-mix(in srgb, var(--primary) 25%, var(--ink) 75%);
+  --vibe-warning-text:color-mix(in srgb, var(--amber) 45%, var(--ink) 55%);
+  --vibe-egg-yolk-text:color-mix(in srgb, var(--egg-yolk) 40%, var(--ink) 60%);
 }
