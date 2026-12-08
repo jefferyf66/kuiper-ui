@@ -45,9 +45,11 @@
   /* 全站唯一的循环动效：骨架屏微光扫过 */
   --dur-shimmer:1.4s;
 
-  /* ── 阴影 4 ── */
+  /* ── 阴影 7（第 07 章唯一表；页面只写 var(--sh-*)）── */
   --sh-card:0 1px 3px rgba(50,51,56,.06);
   --sh-card-hover:0 4px 12px rgba(50,51,56,.12);
+  --sh-top:0 1px 3px rgba(50,51,56,.08);
+  --sh-tabbar:0 -1px 3px rgba(50,51,56,.08);
   --sh-float:0 4px 12px rgba(50,51,56,.12);
   --sh-dialog:0 16px 48px rgba(0,0,0,.15); --sh-panel:0 4px 8px rgba(0,0,0,.04);
 

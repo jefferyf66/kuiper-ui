@@ -68,7 +68,8 @@
 .kuiper-input{height:34px;padding:0 12px;border:0;border-radius:4px;background:var(--bg2); font-family:inherit;font-size:13px;color:var(--ink);width:100%;transition:.12s ease}
 .kuiper-input::placeholder{color:var(--ink3)}
 .kuiper-input.kuiper-input--err{box-shadow:0 0 0 1px var(--red)}
-.kuiper-card{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line); border-radius:8px;background:#fff;padding:14px 16px}
+.kuiper-card{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line); border-radius:var(--r-card);background:#fff;padding:16px;box-shadow:var(--sh-card)}
+@media (max-width:767px){.kuiper-card{padding:14px}}
 .kuiper-card .kuiper-card__body{flex:1;min-width:0}
 .kuiper-card .kuiper-card__title{font-size:14px;font-weight:500;margin-bottom:4px}
 .kuiper-card .kuiper-card__desc{font-size:12px;color:var(--ink2)}
@@ -78,7 +79,7 @@
 .kuiper-metric--selectable .kuiper-metric__value{font-family:var(--mono);font-size:24px;font-weight:700;line-height:1.2}
 .kuiper-metric--selectable .kuiper-metric__foot{font-size:11px;color:var(--ink3)}
 .kuiper-metric--selectable.kuiper-metric--selected{border-color:var(--primary);background:#e8f1ff; box-shadow:0 0 0 2px var(--primary),0 4px 12px rgba(0,115,234,.18)}
-.kuiper-dialog{width:392px;background:#fff;border-radius:8px;padding:24px; box-shadow:0 16px 48px rgba(0,0,0,.15)}
+.kuiper-dialog{width:392px;background:#fff;border-radius:8px;padding:24px; box-shadow:var(--sh-dialog)}
 .kuiper-dialog__title{font-size:19px;font-weight:600;margin-bottom:6px}
 .kuiper-dialog__desc{font-size:12px;color:var(--ink2);line-height:1.6;margin-bottom:16px}
 .kuiper-dialog__body{display:flex;flex-direction:column;gap:14px}
@@ -91,7 +92,7 @@
 .kuiper-skeleton-page{border:1px solid var(--line);border-radius:var(--r-card);overflow:hidden;background:var(--bg)}
 .kuiper-switch{display:inline-flex;align-items:center;gap:8px;cursor:pointer}
 .kuiper-switch .kuiper-switch__track{position:relative;width:40px;height:22px;border-radius:999px; background:var(--line2);transition:.12s ease;flex:0 0 40px}
-.kuiper-switch .kuiper-switch__knob{position:absolute;top:2px;left:2px;width:18px;height:18px;border-radius:50%; background:#fff;box-shadow:0 1px 3px rgba(50,51,56,.06);transition:.12s ease}
+.kuiper-switch .kuiper-switch__knob{position:absolute;top:2px;left:2px;width:18px;height:18px;border-radius:50%; background:#fff;box-shadow:var(--sh-card);transition:.12s ease}
 .kuiper-switch[aria-checked="true"] .kuiper-switch__track{background:var(--primary)}
 .kuiper-switch[aria-checked="true"] .kuiper-switch__knob{left:20px}
 .kuiper-switch .kuiper-switch__label{font-size:13px;color:var(--ink)}
