@@ -1,5 +1,5 @@
 {
-  "version": "3.4.49",
+  "version": "3.4.50",
   "spec": "柯伊伯 UI 视觉规范",
   "spec_chapters": 30,
   "spec_acceptance": 87,
@@ -12,7 +12,7 @@
     },
     "components.css": {
       "bytes": 19111,
-      "sha256": "e96b7423a7639768d2afa58381eba966c105491d85f4b277cdecc5d5d6b85ba7"
+      "sha256": "fd35c0f1fa488b4e0ffca5e2424c9b93231fc3c766a4b19cc772d4d77627849f"
     }
   },
   "spec_url": "https://xguapc2zrc.feishu.cn/page/IYJ5muCngdnhnNaEuykcLPmMntf"

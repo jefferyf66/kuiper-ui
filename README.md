@@ -33,7 +33,7 @@
 不经过 git，纯 HTTPS 下载，不需要任何凭据。
 
 ```bash
-npm install https://github.com/jefferyf66/kuiper-ui/archive/refs/tags/v0.0.8.tar.gz
+npm install https://github.com/jefferyf66/kuiper-ui/archive/refs/tags/v0.0.9.tar.gz
 ```
 
 或在 `package.json` 里写死：
@@ -41,7 +41,7 @@ npm install https://github.com/jefferyf66/kuiper-ui/archive/refs/tags/v0.0.8.tar
 ```json
 {
   "dependencies": {
-    "kuiper-ui": "https://github.com/jefferyf66/kuiper-ui/archive/refs/tags/v0.0.8.tar.gz"
+    "kuiper-ui": "https://github.com/jefferyf66/kuiper-ui/archive/refs/tags/v0.0.9.tar.gz"
   }
 }
 ```
@@ -49,12 +49,12 @@ npm install https://github.com/jefferyf66/kuiper-ui/archive/refs/tags/v0.0.8.tar
 ### 方式二：git 依赖（要求 git 能以 https 匿名访问 GitHub）
 
 ```bash
-npm install git+https://github.com/jefferyf66/kuiper-ui.git#v0.0.8
+npm install git+https://github.com/jefferyf66/kuiper-ui.git#v0.0.9
 ```
 
 已实测：妙搭云端构建机可装通这类公开 GitHub 的 git 依赖。
 
-**必须带 `#v0.0.8` 这样的 tag**，不要用 `#main`——否则每次构建拿到的样式可能不一样，出问题没法溯源。
+**必须带 `#v0.0.9` 这样的 tag**，不要用 `#main`——否则每次构建拿到的样式可能不一样，出问题没法溯源。
 
 ### 方式三：直接引用文件（不装 npm）
 

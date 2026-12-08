@@ -71,7 +71,7 @@
 
 ## 四、接入与自检
 
-1. **取包**：`https://github.com/jefferyf66/kuiper-ui/archive/refs/tags/v0.0.8.tar.gz`
+1. **取包**：`https://github.com/jefferyf66/kuiper-ui/archive/refs/tags/v0.0.9.tar.gz`
    不要用 `github:` 简写或 `git+https` —— 无凭据环境会被解析成 SSH 链接而直接安装失败。
 2. **引入**：入口先 `theme.css`、后 `components.css`，顺序不可颠倒（类库消费 token）。
 3. **自检**：`node scripts/visual-lint.mjs --scope app <目录>`，新增文件必须 0 违规，不允许挂基线豁免。

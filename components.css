@@ -79,7 +79,7 @@
 .kuiper-metric--selectable .kuiper-metric__value{font-family:var(--mono);font-size:24px;font-weight:700;line-height:1.2}
 .kuiper-metric--selectable .kuiper-metric__foot{font-size:11px;color:var(--ink3)}
 .kuiper-metric--selectable.kuiper-metric--selected{border-color:var(--primary);background:#e8f1ff; box-shadow:0 0 0 2px var(--primary),0 4px 12px rgba(0,115,234,.18)}
-.kuiper-dialog{width:392px;background:#fff;border-radius:8px;padding:24px; box-shadow:var(--sh-dialog)}
+.kuiper-dialog{width:512px;background:#fff;border-radius:8px;padding:24px; box-shadow:var(--sh-dialog)}
 .kuiper-dialog__title{font-size:19px;font-weight:600;margin-bottom:6px}
 .kuiper-dialog__desc{font-size:12px;color:var(--ink2);line-height:1.6;margin-bottom:16px}
 .kuiper-dialog__body{display:flex;flex-direction:column;gap:14px}
