@@ -190,6 +190,18 @@
 .kuiper-error .kuiper-error__title { font-size:13px;font-weight:600;color:var(--ink);margin-bottom:4px }
 .kuiper-error .kuiper-error__msg { font-size:12px;color:var(--ink2);margin-bottom:10px;line-height:1.5 }
 
+/* ── 分段控件 Segmented ───────────────────────────────────────
+   规格唯一定义在第 25 章「分段控件规格」：灰底块状、外框与项同取控件档 4、
+   内距 4 · 项间 4 · 项高 26 · 整条高 34 · 字号 13；选中项白底 + 1px 阴影。
+   此前本族在类库中不存在，各页面只能各写一套私有样式。 */
+.kuiper-seg{display:inline-flex;gap:4px;padding:4px;border-radius:var(--r-ctl);background:var(--bg2)}
+.kuiper-seg--fill{display:flex;width:100%}
+.kuiper-seg__item{display:inline-flex;align-items:center;justify-content:center;height:26px;padding:0 12px;border-radius:var(--r-ctl);font-size:13px;color:var(--ink2);white-space:nowrap;background:transparent;border:0;cursor:pointer;font-family:inherit}
+.kuiper-seg--fill .kuiper-seg__item{flex:1}
+.kuiper-seg__item--active{background:#fff;color:var(--ink);font-weight:500;box-shadow:0 1px 3px rgba(50,51,56,.08)}
+.kuiper-seg__count{font-family:var(--mono);font-size:12px;color:var(--ink3);margin-left:6px}
+.kuiper-seg__item--active .kuiper-seg__count{color:var(--primary)}
+
 /* ── 移动端（md 以下，< 768px）────────────────────────────────
    依据第 05 章「移动端字号档」与第 12 章「移动端规范」：
    统计卡数值 24 → 20（单位 12 → 11）、标签 12 → 11；

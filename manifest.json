@@ -1,18 +1,18 @@
 {
-  "version": "3.4.50",
+  "version": "3.4.52",
   "spec": "柯伊伯 UI 视觉规范",
   "spec_chapters": 30,
   "spec_acceptance": 87,
-  "families": 25,
-  "class_names": 151,
+  "families": 26,
+  "class_names": 156,
   "files": {
     "theme.css": {
       "bytes": 3039,
       "sha256": "cda09ba8c76b100b6bb2eecddf5e8e319f0750afd249004fb6d8f1dfec484856"
     },
     "components.css": {
-      "bytes": 19111,
-      "sha256": "fd35c0f1fa488b4e0ffca5e2424c9b93231fc3c766a4b19cc772d4d77627849f"
+      "bytes": 20276,
+      "sha256": "de77f4000113cfd6649d48e15baf61d7f58e44665cda74d96253b7f73b03e66a"
     }
   },
   "spec_url": "https://xguapc2zrc.feishu.cn/page/IYJ5muCngdnhnNaEuykcLPmMntf"

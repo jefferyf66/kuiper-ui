@@ -35,6 +35,7 @@
 | 7 | 第 13 章 | 错误摘要 ErrorSummary | `.kuiper-error-summary` |
 | 8 | 第 13 章 | 开关 Switch | `.kuiper-switch` |
 | 9 | 第 16 章 | 统计卡 Metric | `.kuiper-metric` |
+| 10 | 第 25 章 | 分段控件 Segmented | `.kuiper-seg` |
 | 10 | 第 17 章 | 卡片 Card | `.kuiper-card` |
 | 11 | 第 17 章 | 时间线 Timeline | `.kuiper-timeline` |
 | 12 | 第 17 章 | 配置卡 ConfigCard | `.kuiper-config-card` |
@@ -71,7 +72,7 @@
 
 ## 四、接入与自检
 
-1. **取包**：`https://github.com/jefferyf66/kuiper-ui/archive/refs/tags/v0.0.9.tar.gz`
+1. **取包**：`https://github.com/jefferyf66/kuiper-ui/archive/refs/tags/v0.0.10.tar.gz`
    不要用 `github:` 简写或 `git+https` —— 无凭据环境会被解析成 SSH 链接而直接安装失败。
 2. **引入**：入口先 `theme.css`、后 `components.css`，顺序不可颠倒（类库消费 token）。
 3. **自检**：`node scripts/visual-lint.mjs --scope app <目录>`，新增文件必须 0 违规，不允许挂基线豁免。

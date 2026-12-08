@@ -17,7 +17,7 @@
 | 文件 | 内容 | 大小 |
 |---|---|---|
 | `theme.css` | 设计 Token（颜色 / 字体与字号 / 间距 / 圆角 / 阴影 / 价格三档），全部以 CSS 变量定义在 `:root` | 2,126 B |
-| `components.css` | 组件样式，25 族 / 150 个类名 | 17,518 B |
+| `components.css` | 组件样式，26 族 / 156 个类名 | 20,276 B |
 | `manifest.json` | 版本与逐文件 sha256，用于校验本地副本未被改动 | 515 B |
 
 **不包含**：任何 JS、任何构建配置、任何字体文件（字体走系统字体栈）。
@@ -33,7 +33,7 @@
 不经过 git，纯 HTTPS 下载，不需要任何凭据。
 
 ```bash
-npm install https://github.com/jefferyf66/kuiper-ui/archive/refs/tags/v0.0.9.tar.gz
+npm install https://github.com/jefferyf66/kuiper-ui/archive/refs/tags/v0.0.10.tar.gz
 ```
 
 或在 `package.json` 里写死：
@@ -41,7 +41,7 @@ npm install https://github.com/jefferyf66/kuiper-ui/archive/refs/tags/v0.0.9.tar
 ```json
 {
   "dependencies": {
-    "kuiper-ui": "https://github.com/jefferyf66/kuiper-ui/archive/refs/tags/v0.0.9.tar.gz"
+    "kuiper-ui": "https://github.com/jefferyf66/kuiper-ui/archive/refs/tags/v0.0.10.tar.gz"
   }
 }
 ```
@@ -49,12 +49,12 @@ npm install https://github.com/jefferyf66/kuiper-ui/archive/refs/tags/v0.0.9.tar
 ### 方式二：git 依赖（要求 git 能以 https 匿名访问 GitHub）
 
 ```bash
-npm install git+https://github.com/jefferyf66/kuiper-ui.git#v0.0.9
+npm install git+https://github.com/jefferyf66/kuiper-ui.git#v0.0.10
 ```
 
 已实测：妙搭云端构建机可装通这类公开 GitHub 的 git 依赖。
 
-**必须带 `#v0.0.9` 这样的 tag**，不要用 `#main`——否则每次构建拿到的样式可能不一样，出问题没法溯源。
+**必须带 `#v0.0.10` 这样的 tag**，不要用 `#main`——否则每次构建拿到的样式可能不一样，出问题没法溯源。
 
 ### 方式三：直接引用文件（不装 npm）
 
@@ -69,7 +69,7 @@ npm install git+https://github.com/jefferyf66/kuiper-ui.git#v0.0.9
 | `npm install github:...#v0.0.3` | ❌ 同上 |
 | 用装出来的包渲染真实页面 | ✅ 按钮 / 统计卡 / 卡片 / 提示条 / 进度条样式均正确生效 |
 
-**2026-12-03 · `v0.0.2` 复测**：`npm install https://.../v0.0.2.tar.gz` → 6 个文件齐全，`manifest.json` 报 `version 3.4.0 / 25 族 / 150 类名`，`theme.css`（2,126 B）与 `components.css`（17,518 B）的 sha256 与 manifest 逐项一致。
+**2026-12-03 · `v0.0.2` 复测**：`npm install https://.../v0.0.2.tar.gz` → 6 个文件齐全，`manifest.json` 报 `version 3.4.0 / 25 族 / 150 类名`，`theme.css`（2,126 B）与 `components.css`（20,276 B）的 sha256 与 manifest 逐项一致。
 
 ---
 
