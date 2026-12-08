@@ -34,8 +34,14 @@
   --sp-12:12px; --sp-14:14px; --sp-16:16px; --sp-18:18px;
   --sp-20:20px; --sp-24:24px; --sp-28:28px; --sp-32:32px; --sp-40:40px;
 
-  /* ── 圆角 3 ── */
-  --r-ctl:4px; --r-card:8px; --r-pill:999px;
+  /* ── 圆角 4 ── */
+  --r-ctl:4px; --r-card:8px; --r-pill:999px; --r-circle:50%;
+
+  /* ── 动效：过渡两档 + 缓动一条 + 循环周期 ── */
+  --dur-fast:120ms; --dur-base:150ms; --dur-shimmer:1.4s; --ease-standard:ease;
+
+  /* ── 层级 5 档（常驻内容 / 页面浮层 / 水印 / 顶栏与Tab / 浮层） ── */
+  --z-base:0; --z-float:10; --z-watermark:45; --z-nav:50; --z-overlay:60;
 
   /* ── 阴影 4 ── */
   --sh-card:0 1px 3px rgba(50,51,56,.06);
