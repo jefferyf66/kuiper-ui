@@ -37,11 +37,13 @@
   /* ── 圆角 4 ── */
   --r-ctl:4px; --r-card:8px; --r-pill:999px; --r-circle:50%;
 
-  /* ── 动效：过渡两档 + 缓动一条 + 循环周期 ── */
-  --dur-fast:120ms; --dur-base:150ms; --dur-shimmer:1.4s; --ease-standard:ease;
-
-  /* ── 层级 5 档（常驻内容 / 页面浮层 / 水印 / 顶栏与Tab / 浮层） ── */
+  /* ── 层级 5（第 07 章层叠优先级）── */
   --z-base:0; --z-float:10; --z-watermark:45; --z-nav:50; --z-overlay:60;
+
+  /* ── 动效 3（第 07 章）── */
+  --dur-fast:.12s; --dur-base:.15s; --ease-standard:ease;
+  /* 全站唯一的循环动效：骨架屏微光扫过 */
+  --dur-shimmer:1.4s;
 
   /* ── 阴影 4 ── */
   --sh-card:0 1px 3px rgba(50,51,56,.06);
@@ -66,4 +68,5 @@
   --ink:#323338; --ink2:#676879; --line:#C3C6D4; --bg2:#F6F7FB;
   --primary:#0073EA; --red:#C9354B;
   --primary-soft:#E8F1FF; --red-soft:#FDEEF0;
+  --dur-shimmer:1.4s;
 }

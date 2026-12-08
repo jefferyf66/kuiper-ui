@@ -46,14 +46,14 @@
 .kuiper-t-label-sans{font-family:var(--sans);font-size:11px;font-weight:400;color:var(--ink2)}
 
 /* ── 进度条 / 热力条（第 18 章） ──────────────────────────── */
-.kuiper-progress{flex:1;height:6px;background:var(--bg2);border-radius:4px;overflow:hidden}
-.kuiper-progress--slim{height:4px;background:var(--bg2);border-radius:4px;overflow:hidden}
-.kuiper-progress__bar{height:100%;background:var(--primary);border-radius:4px}
-.kuiper-progress__bar--good{height:100%;background:var(--green);border-radius:4px}
-.kuiper-heatstrip__cell{flex:1;height:12px;background:var(--bg2);border-radius:4px}
-.kuiper-heatstrip__cell--c1{flex:1;height:12px;background:rgba(0,115,234,.25);border-radius:4px}
-.kuiper-heatstrip__cell--c2{flex:1;height:12px;background:rgba(0,115,234,.5);border-radius:4px}
-.kuiper-heatstrip__cell--c3{flex:1;height:12px;background:var(--primary);border-radius:4px}
+.kuiper-progress{flex:1;height:6px;background:var(--bg2);border-radius:var(--r-pill);overflow:hidden}
+.kuiper-progress--slim{height:4px;background:var(--bg2);border-radius:var(--r-pill);overflow:hidden}
+.kuiper-progress__bar{height:100%;background:var(--primary);border-radius:var(--r-pill)}
+.kuiper-progress__bar--good{height:100%;background:var(--green);border-radius:var(--r-pill)}
+.kuiper-heatstrip__cell{flex:1;height:12px;background:var(--bg2);border-radius:var(--r-ctl)}
+.kuiper-heatstrip__cell--c1{flex:1;height:12px;background:rgba(0,115,234,.25);border-radius:var(--r-ctl)}
+.kuiper-heatstrip__cell--c2{flex:1;height:12px;background:rgba(0,115,234,.5);border-radius:var(--r-ctl)}
+.kuiper-heatstrip__cell--c3{flex:1;height:12px;background:var(--primary);border-radius:var(--r-ctl)}
 
 /* ── 组件族（覆盖范围以包内 manifest.json 为准） ───────────────── */
 .kuiper-btn{height:34px;padding:0 16px;border:0;border-radius:4px;font-family:inherit; font-size:13px;font-weight:500;cursor:pointer;display:inline-flex;align-items:center; gap:6px;transition:.12s ease;background:#f6f7fb;color:var(--ink)}
@@ -85,8 +85,10 @@
 .kuiper-row{display:flex;justify-content:space-between;font-size:13px;color:var(--ink2)}
 .kuiper-row b{font-weight:500;color:var(--ink)}
 .kuiper-dialog__foot{display:flex;justify-content:flex-end;gap:10px;margin-top:18px}
-.kuiper-skeleton{height:54px;border-radius:8px;margin-bottom:8px; background:linear-gradient(90deg,rgba(103,104,121,.12) 25%,#f6f7fb 37%,rgba(103,104,121,.12) 63%); background-size:400% 100%}
-.kuiper-skeleton-page{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.kuiper-skeleton{height:54px;border-radius:var(--r-ctl);margin-bottom:8px; background:linear-gradient(90deg,rgba(103,104,121,.12) 25%,var(--bg2) 37%,rgba(103,104,121,.12) 63%); background-size:400% 100%; animation:kuiper-skeleton-sweep var(--dur-shimmer) linear infinite}
+@keyframes kuiper-skeleton-sweep{from{background-position:100% 0}to{background-position:0 0}}
+@media (prefers-reduced-motion:reduce){.kuiper-skeleton{animation:none}}
+.kuiper-skeleton-page{border:1px solid var(--line);border-radius:var(--r-card);overflow:hidden;background:var(--bg)}
 .kuiper-switch{display:inline-flex;align-items:center;gap:8px;cursor:pointer}
 .kuiper-switch .kuiper-switch__track{position:relative;width:40px;height:22px;border-radius:999px; background:var(--line2);transition:.12s ease;flex:0 0 40px}
 .kuiper-switch .kuiper-switch__knob{position:absolute;top:2px;left:2px;width:18px;height:18px;border-radius:50%; background:#fff;box-shadow:0 1px 3px rgba(50,51,56,.06);transition:.12s ease}
@@ -172,16 +174,35 @@
 .kuiper-field .kuiper-field__err { display:flex;gap:6px;align-items:flex-start;margin-top:6px;font-size:12px;line-height:1.4;color:var(--red) }
 .kuiper-textarea { min-height:64px;padding:8px 12px;border:0;border-radius:4px;background:var(--bg2);font-family:inherit;font-size:13px;color:var(--ink);resize:vertical;width:100% }
 .kuiper-select { height:34px;padding:0 12px;border:0;border-radius:4px;background:#fff;box-shadow:inset 0 0 0 1px var(--line);font-family:inherit;font-size:13px;color:var(--ink);display:inline-flex;align-items:center;justify-content:space-between;gap:6px }
-.kuiper-error-summary { border:1px solid var(--line);border-left:3px solid var(--red);border-radius:4px;padding:10px 12px;background:var(--red-soft);font-size:12px;color:var(--ink2) }
+.kuiper-error-summary { border:1px solid var(--line);border-left:4px solid var(--red);border-radius:4px;padding:10px 12px;background:var(--red-soft);font-size:12px;color:var(--ink2) }
 .kuiper-switch .kuiper-switch__input { position:absolute;opacity:0;width:0;height:0 }
 
 /* ── 空态 / 错误态（第 21 章） ─────────────────────────────── */
 .kuiper-empty { display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:24px;border:1px dashed var(--line);border-radius:8px;background:#fff;text-align:center }
 .kuiper-empty .kuiper-empty__action { font-size:12px;font-weight:500;color:var(--primary);border:0;background:none;padding:0;font-family:inherit;cursor:pointer }
-.kuiper-empty .kuiper-empty__text { font-size:13px;color:var(--ink2) }
+.kuiper-empty .kuiper-empty__text { font-size:12px;color:var(--ink2) }
+.kuiper-empty .kuiper-empty__title { font-size:14px;font-weight:600;color:var(--ink);margin:0 }
 .kuiper-empty--chart { min-height:200px }
 .kuiper-error { display:flex;align-items:flex-start;gap:8px;border:1px solid var(--red);border-radius:8px;padding:16px;background:var(--red-soft) }
 .kuiper-error .kuiper-error__icon { width:20px;height:20px;flex:0 0 20px;color:var(--red) }
 .kuiper-error .kuiper-error__body { flex:1;min-width:0 }
 .kuiper-error .kuiper-error__title { font-size:13px;font-weight:600;color:var(--ink);margin-bottom:4px }
 .kuiper-error .kuiper-error__msg { font-size:12px;color:var(--ink2);margin-bottom:10px;line-height:1.5 }
+
+/* ── 移动端（md 以下，< 768px）────────────────────────────────
+   依据第 05 章「移动端字号档」与第 12 章「移动端规范」：
+   统计卡数值 24 → 20（单位 12 → 11）、标签 12 → 11；
+   主按钮视觉 44 / 字号 14，次按钮与小号按钮视觉 40 / 字号 13，
+   图标按钮视觉盒 40×40（命中区 ≥44×44 由使用方 padding 撑开）。
+   此前本文件没有任何宽度断点，移动档在类库层完全失效。 */
+@media (max-width:767px){
+  .kuiper-metric .kuiper-metric__value{font-size:20px}
+  .kuiper-metric--selectable .kuiper-metric__value{font-size:20px}
+  .kuiper-metric .kuiper-metric__value em{font-size:11px}
+  .kuiper-metric .kuiper-metric__label{font-size:11px}
+  .kuiper-metric--selectable .kuiper-metric__label{font-size:11px}
+  .kuiper-btn{height:40px;font-size:13px}
+  .kuiper-btn.kuiper-btn--primary{height:44px;font-size:14px}
+  .kuiper-btn.kuiper-btn--sm{height:40px;font-size:13px}
+  .kuiper-btn.kuiper-btn--icon{width:40px;height:40px}
+}
