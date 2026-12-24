@@ -1,8 +1,8 @@
 {
   "version": "3.8.0",
   "spec": "柯伊伯 UI 视觉规范",
-  "spec_chapters": 30,
-  "spec_acceptance": 87,
+  "spec_chapters": 31,
+  "spec_acceptance": 90,
   "families": 26,
   "class_names": 156,
   "files": {
