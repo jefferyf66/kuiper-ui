@@ -37,8 +37,8 @@
   /* ── 圆角 4 ── */
   --r-ctl:4px; --r-card:8px; --r-pill:999px; --r-circle:50%;
 
-  /* ── 层级 5（第 07 章层叠优先级）── */
-  --z-base:0; --z-float:10; --z-watermark:45; --z-nav:50; --z-overlay:60;
+  /* ── 层级 5（第 07 章层叠优先级 0 → 10 → 50 → 60 → 70；70 为水印专属「覆盖层」档，只属水印）── */
+  --z-base:0; --z-float:10; --z-nav:50; --z-overlay:60; --z-watermark:70;
 
   /* ── 动效 3（第 07 章）── */
   --dur-fast:.12s; --dur-base:.15s; --ease-standard:ease;
